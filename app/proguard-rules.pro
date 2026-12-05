@@ -1,0 +1,2 @@
+-keep class com.nh.shopbillmanager.data.entity.** { *; }
+-keep class com.nh.shopbillmanager.data.database.** { *; }
