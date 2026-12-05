@@ -522,9 +522,14 @@ object InvoicePdfGenerator {
                 cancellationSignal: CancellationSignal?,
                 callback: WriteResultCallback?
             ) {
+                val fd = destination?.fileDescriptor
+                if (fd == null) {
+                    callback?.onWriteFailed("Invalid print destination")
+                    return
+                }
                 try {
                     FileInputStream(file).use { input ->
-                        FileOutputStream(destination?.fileDescriptor).use { output ->
+                        FileOutputStream(fd).use { output ->
                             input.copyTo(output)
                         }
                     }
