@@ -9,7 +9,6 @@ import com.nh.typemotion.data.repository.ProjectRepository
 import com.nh.typemotion.model.ExportConfig
 import com.nh.typemotion.model.ExportFormat
 import com.nh.typemotion.model.ExportResolution
-import com.nh.typemotion.model.ProjectJsonCodec
 
 class ExportWorker(
     appContext: Context,
