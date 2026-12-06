@@ -1,2 +1,3 @@
--keep class com.nh.shopbillmanager.data.entity.** { *; }
--keep class com.nh.shopbillmanager.data.database.** { *; }
+-keep class com.nh.typemotion.model.** { *; }
+-keep class com.nh.typemotion.data.db.** { *; }
+-dontwarn org.json.**

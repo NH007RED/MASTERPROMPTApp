@@ -1,21 +1,27 @@
-# NH Shop Bill Manager
+# TypeMotion – Animated Typography Studio
 
-A complete, 100% offline Android billing, inventory, customer ledger, payment tracking, and sales reporting application built with **Kotlin**, **Jetpack Compose**, **Material 3**, and **Room Database (SQLite)**.
+TypeMotion is a 100% offline Android Studio application for animated typography, kinetic titles, 3D extruded text, keyframe motion graphics, audio waveform synchronization, and real on-device video/GIF/PNG exporting.
 
 ## Key Features
+- **31 Functional Screens** with Premium White + Black Material 3 UI and dark preview viewport.
+- **120+ Editable Local Templates** across 20 categories (`TemplateCatalog`).
+- **Deterministic Rendering Engine**: Preview and Export share the exact same `TimelineEvaluator`, `KeyframeEngine`, `AnimationEngine`, `TypographyRenderer`, `ThreeDRenderer`, `EffectsPipeline`, and `FrameCompositor`.
+- **Genuine 3D Extruded Text**: Extracts glyph vector contours and builds extruded 3D geometry with perspective projection, Matte/Glossy/Metallic Blinn-Phong lighting, and X/Y/Z rotation.
+- **Audio Engine**: `MediaExtractor` + `MediaCodec` PCM waveform peak extraction, trim/fade/volume controls, and manual beat marker snapping.
+- **Real Export Engine**:
+  - MP4 (H.264 / H.265 where supported) via Android `MediaCodec` + `MediaMuxer` with audio muxing.
+  - Animated GIF89a via pure-Kotlin LZW encoder (`SimpleGifEncoder`).
+  - PNG Still & Transparent PNG Sequence (ZIP) preserving full ARGB_8888 alpha.
+- **Offline & Private**: Zero `INTERNET` permission, zero analytics, Storage Access Framework (SAF) for media/font import, and Room Database with 18 entities + auto-save recovery.
 
-- **100% Offline**: No internet permission, no Firebase, no cloud APIs, no forced login. All business data stays on the device.
-- **Business Dashboard**: Real-time Room-backed Today's Sales, Monthly Sales, Total Paid, Total Due, Estimated Profit, 7-day sales chart, low stock alerts, recent invoices, and recent customers.
-- **Billing Engine**: Precise `BigDecimal` monetary calculations, draft/finalized/cancelled invoice lifecycle, automatic unique invoice numbers, item & overall discounts, optional GST/tax, and atomic stock deduction/restoration via Room transactions.
-- **PDF Generation & Printing**: Native Android `PdfDocument` generator supporting **A4**, **58mm**, and **80mm** receipt layouts with in-app preview, SAF PDF export, sharing, and `PrintManager` printing.
-- **Customer & Product Management**: Full CRUD, duplicate mobile protection, customer purchase & due ledger, category management, low stock warnings, and stock movement audit logs.
-- **Payment Management**: Cash, UPI, Bank Transfer, and Other methods; partial/full/pending tracking; independent payment transaction records.
-- **Sales Reports**: Daily, Weekly, Monthly, Yearly, and Custom Date Range reports with PDF export.
-- **Offline Backup & Restore**: Full JSON database export/import via Android Storage Access Framework with validation and confirmation.
+## Build Instructions (CI / Desktop / Phone-Friendly)
 
-## Tech Stack
+### Desktop / GitHub Actions
+```bash
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
+./gradlew lint
+```
 
-- **Compile / Target SDK**: 35 | **Min SDK**: 26
-- **JDK**: 17 | **Gradle**: 8.7 | **AGP**: 8.5.2 | **Kotlin**: 2.0.21
-- **UI**: Jetpack Compose + Material 3 (Light & Dark themes)
-- **Database**: Room 2.6.1 (KSP)
+### Phone-Friendly Build (GitHub Actions)
+Push this repository to GitHub; `.github/workflows/android.yml` automatically runs `gradle testDebugUnitTest` and `gradle assembleDebug` on JDK 17 + Gradle 8.7 and produces the debug APK artifact.

@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NHShopBillManager"
+rootProject.name = "TypeMotion"
 include(":app")
