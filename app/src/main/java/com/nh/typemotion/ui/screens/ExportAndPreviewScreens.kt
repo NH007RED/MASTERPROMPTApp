@@ -14,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -270,9 +269,10 @@ fun RenderingProgressScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = TypeMotionColors.SubtleText
             )
-            if (!error.isNullOrBlank()) {
+            val err = error
+            if (!err.isNullOrBlank()) {
                 Spacer(Modifier.height(16.dp))
-                Text(error!!, color = TypeMotionColors.AccentDanger, style = MaterialTheme.typography.bodyMedium)
+                Text(err, color = TypeMotionColors.AccentDanger, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(12.dp))
                 SecondaryOutlineButton(text = "Back to Settings", onClick = onBack, modifier = Modifier.fillMaxWidth())
             } else if (isExporting) {

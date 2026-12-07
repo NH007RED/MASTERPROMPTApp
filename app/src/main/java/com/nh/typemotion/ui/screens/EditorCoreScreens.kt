@@ -544,12 +544,13 @@ fun KeyframeEditorScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                ProjectPreviewViewport(project, playheadUs, viewModel.compositor, previewShortSidePx = 320)
-                if (project != null) {
+                val proj = project
+                ProjectPreviewViewport(proj, playheadUs, viewModel.compositor, previewShortSidePx = 320)
+                if (proj != null) {
                     Slider(
                         value = playheadUs.toFloat(),
                         onValueChange = { viewModel.seekTo(it.toLong()) },
-                        valueRange = 0f..(project!!.durationUs.toFloat().coerceAtLeast(1f))
+                        valueRange = 0f..(proj.durationUs.toFloat().coerceAtLeast(1f))
                     )
                 }
             }

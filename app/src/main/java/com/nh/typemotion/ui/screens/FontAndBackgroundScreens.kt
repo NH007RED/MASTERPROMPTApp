@@ -151,9 +151,10 @@ fun CustomFontImportScreen(
                 onClick = { launcher.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/octet-stream", "*/*")) },
                 modifier = Modifier.fillMaxWidth()
             )
-            if (!status.isNullOrBlank()) {
+            val msg = status
+            if (!msg.isNullOrBlank()) {
                 StudioCard {
-                    Text(status!!, fontWeight = FontWeight.Medium)
+                    Text(msg, fontWeight = FontWeight.Medium)
                 }
             }
         }

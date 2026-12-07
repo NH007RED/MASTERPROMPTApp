@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -57,14 +56,15 @@ fun AutoSaveRecoveryScreen(
     val recoveries by viewModel.recoveries.collectAsStateWithLifecycle()
     var pendingDiscard by remember { mutableStateOf<RecoverySnapshot?>(null) }
 
-    if (pendingDiscard != null) {
+    val discardTarget = pendingDiscard
+    if (discardTarget != null) {
         AlertDialog(
             onDismissRequest = { pendingDiscard = null },
             title = { Text("Discard Recovery Snapshot?") },
-            text = { Text("This action cannot be undone. '${pendingDiscard!!.projectName}' recovery state will be permanently deleted.") },
+            text = { Text("This action cannot be undone. '${discardTarget.projectName}' recovery state will be permanently deleted.") },
             confirmButton = {
                 TextButton(onClick = {
-                    viewModel.discardRecovery(pendingDiscard!!.id)
+                    viewModel.discardRecovery(discardTarget.id)
                     pendingDiscard = null
                 }) { Text("Discard") }
             },
