@@ -25,10 +25,13 @@ jobs:
           gradle-version: '8.7'
 
       - name: Inject Firebase google-services.json
-        if: ${{ secrets.GOOGLE_SERVICES_JSON_B64 != '' }}
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
         run: |
-          mkdir -p app
-          echo "${{ secrets.GOOGLE_SERVICES_JSON_B64 }}" | base64 --decode > app/google-services.json
+          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+            mkdir -p app
+            echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > app/google-services.json
+          fi
 
       - name: Build Debug APK
         run: |
